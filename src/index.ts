@@ -46,7 +46,7 @@ export type Config = {
 };
 
 export const config: Config = {
-	prefix: "/~/sj/",
+	prefix: "/~/rh/",
 	rhodiumPXPath: "/rhodiumPX/rhodiumPX.js",
 	injectPath: "/controller/controller.inject.js",
 	wasmPath: "/rhodiumPX/rhodiumPX.wasm",
@@ -331,7 +331,7 @@ export class Controller {
 						headers: fetchresponse.headers.toRawHeaders(),
 					},
 					fetchresponse.body instanceof ReadableStream ||
-					fetchresponse.body instanceof ArrayBuffer
+						fetchresponse.body instanceof ArrayBuffer
 						? [fetchresponse.body]
 						: [],
 				];
@@ -689,7 +689,7 @@ function yieldGetInjectScripts(
 			script(config.injectPath),
 			script(
 				"data:text/javascript;charset=utf-8;base64," +
-					base64Encode(`
+				base64Encode(`
 					document.querySelectorAll("script[rhodiumPX-injected]").forEach(script => script.remove());
 					$rhodiumPXController.load({
 						config: ${JSON.stringify(config)},
@@ -740,7 +740,7 @@ export class Frame {
 					str += script(this.prefix + this.controller.config.virtualWasmPath);
 					str += script(
 						"data:text/javascript;charset=utf-8;base64," +
-							base64Encode(`
+						base64Encode(`
 					(()=>{
 						const { rhodiumPXClient, CookieJar, setWasm } = $rhodiumPX;
 
