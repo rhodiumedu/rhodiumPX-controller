@@ -60,7 +60,7 @@ export declare class Controller {
     propagateCookieSync(cookies: SerializedCookieSyncEntry[], options?: CookieSyncOptions): Promise<void>;
     private loadSavedCookies;
     persistCookies(): Promise<void>;
-    setTransport(transport: ProxyTransport): void;
+    setRhTransport(transport: ProxyTransport): void;
     createFrame(element?: HTMLIFrameElement, options?: FrameOptions): Frame;
     wait(): Promise<void>;
 }

@@ -94,7 +94,7 @@ export class ManagedPlugin extends Plugin {
 const COOKIE_DB_NAME = "__rhodiumPX_controller";
 const COOKIE_STORE_NAME = "state";
 const COOKIE_STATE_KEY = "cookies";
-const BROADCASTCHANNEL_NAME = "__rhodiumPX_controller_channel";
+const BroadcastChannel_NAME = "__rhodiumPX_controller_channel";
 
 let cookieDbPromise: Promise<IDBDatabase> | null = null;
 
@@ -233,7 +233,7 @@ export class Controller {
 	private cookieUpdatedAt = 0;
 	private cookieSyncPromise: Promise<void> | null = null;
 	private cookieSyncDirty = true;
-	private cookieSyncChannel = new BroadcastChannel(BROADCASTCHANNEL_NAME);
+	private cookieSyncChannel = new BroadcastChannel(BroadcastChannel_NAME);
 
 	private wasmAlreadyFetched = false;
 	private wasmPayload: string | null = null;
@@ -621,7 +621,7 @@ export class Controller {
 		});
 	}
 
-	setTransport(transport: ProxyTransport) {
+	setRhTransport(transport: ProxyTransport) {
 		this.transport = transport;
 		for (const frame of this.frames) {
 			frame.controller.transport = transport;
